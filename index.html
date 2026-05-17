@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bob Lens — Visual Change Intelligence</title>
+    <meta
+      name="description"
+      content="Bob Lens: Visual Change Intelligence for IBM Bob. See what Bob changed, understand it, approve it."
+    />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-nav">
+      <div class="container nav-inner">
+        <a class="brand" href="#top" aria-label="Bob Lens home">
+          <span class="brand-title">Bob Lens</span>
+          <span class="brand-subtitle">Visual Change Intelligence</span>
+        </a>
+        <nav class="nav-actions" aria-label="Primary">
+          <a class="nav-link" href="https://github.com/preyashyadav/bob-lens" target="_blank" rel="noreferrer">
+            <img class="icon" src="assets/github.svg" alt="" />
+            <span>GitHub</span>
+          </a>
+          <a class="btn btn-outline" href="#how-it-works">npm install</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Section 1 — Hero -->
+      <section class="hero" aria-label="Hero">
+        <div class="container hero-inner">
+          <div class="hero-label">IBM BOB HACKATHON 2026</div>
+          <h1 class="hero-title">Bob Lens</h1>
+          <p class="hero-subtitle">
+            See what Bob changed. <br />
+            Understand it. Approve it.
+          </p>
+
+          <div class="hero-commands">
+            <div class="command-box">
+              <code>npm install -g https://github.com/preyashyadav/bob-lens</code>
+              <button class="copy-btn" type="button" data-copy="npm install -g https://github.com/preyashyadav/bob-lens">Copy</button>
+            </div>
+            <div class="command-box">
+              <code>bob-lens init &amp;&amp; bob-lens start</code>
+              <button class="copy-btn" type="button" data-copy="bob-lens init && bob-lens start">Copy</button>
+            </div>
+          </div>
+
+          <div class="hero-stats" aria-label="Research stats">
+            <div class="stat-pill">
+              <span class="pill-text">1.7x more bugs in AI code — CodeRabbit 2025</span>
+            </div>
+            <div class="stat-pill">
+              <span class="pill-text">43% of AI changes need production debugging — Lightrun 2026</span>
+            </div>
+            <div class="stat-pill">
+              <span class="pill-text">Amazon: 6.3M lost orders from unreviewed AI code — March 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-indicator" aria-hidden="true">
+          <div class="scroll-line"></div>
+        </div>
+      </section>
+
+      <!-- Section 2 — The Problem -->
+      <section class="section" id="problem" aria-label="The Problem">
+        <div class="container">
+          <div class="section-head animate-on-scroll">
+            <h2 class="section-title">The Gap No Tool Fills</h2>
+            <p class="section-subtitle">
+              AI writes code at machine speed. Review happens at human speed. Nothing bridges them.
+            </p>
+          </div>
+
+          <div class="timeline animate-on-scroll">
+            <div class="timeline-row">
+              <div class="timeline-box">Bob writes code</div>
+              <div class="timeline-connector" aria-hidden="true"></div>
+              <div class="timeline-box timeline-box-unknown pulse-red">
+                <div class="unknown-title">???</div>
+                <div class="unknown-body">What changed behaviorally? What values flow through? What's the risk?</div>
+              </div>
+              <div class="timeline-connector" aria-hidden="true"></div>
+              <div class="timeline-box">Developer approves</div>
+              <div class="timeline-connector" aria-hidden="true"></div>
+              <div class="timeline-box">Production</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="col animate-on-scroll">
+              <h3 class="col-title">What exists today</h3>
+              <ul class="feature-list">
+                <li class="feature-item x"><span class="marker" aria-hidden="true"></span>PR review tools — post-commit only</li>
+                <li class="feature-item x"><span class="marker" aria-hidden="true"></span>Static analyzers — no execution context</li>
+                <li class="feature-item x"><span class="marker" aria-hidden="true"></span>Code diffs — lines changed, not behavior changed</li>
+              </ul>
+            </div>
+            <div class="col animate-on-scroll">
+              <h3 class="col-title">What Bob Lens adds</h3>
+              <ul class="feature-list">
+                <li class="feature-item check"><span class="marker" aria-hidden="true"></span>Real-time detection via MCP — before any commit</li>
+                <li class="feature-item check"><span class="marker" aria-hidden="true"></span>BobShell analysis — Bob explaining its own changes</li>
+                <li class="feature-item check"><span class="marker" aria-hidden="true"></span>Visual execution flow — see value movement between functions</li>
+                <li class="feature-item check"><span class="marker" aria-hidden="true"></span>Component preview — see UI changes rendered, not just coded</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3 — How It Works -->
+      <section class="section" id="how-it-works" aria-label="How It Works">
+        <div class="container">
+          <div class="section-head animate-on-scroll">
+            <h2 class="section-title">One Command. Full Visibility.</h2>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card animate-on-scroll stagger-1">
+              <div class="step-kicker">Step 1 — Install</div>
+              <div class="step-code">npm install -g https://github.com/preyashyadav/bob-lens</div>
+              <div class="step-note">Global install. Works on any project. No configuration.</div>
+            </article>
+
+            <article class="step-card animate-on-scroll stagger-2">
+              <div class="step-kicker">Step 2 — Initialize</div>
+              <div class="step-code">cd your-project<br />bob-lens init</div>
+              <div class="step-note">Creates <span class="mono">.bob/mcp.json</span>, <span class="mono">AGENTS.md</span>, <span class="mono">bob_sessions/</span> automatically. Bob IDE connects instantly.</div>
+            </article>
+
+            <article class="step-card animate-on-scroll stagger-3">
+              <div class="step-kicker">Step 3 — Start</div>
+              <div class="step-code">bob-lens start</div>
+              <div class="step-note">UI on <span class="mono">:3333</span>, WebSocket bridge on <span class="mono">:8080</span>, Sandbox on <span class="mono">:3334</span>. Open browser. Done.</div>
+            </article>
+
+            <article class="step-card animate-on-scroll stagger-4">
+              <div class="step-kicker">Step 4 — Connect MCP</div>
+              <div class="step-visual">
+                <div class="visual-line">Bob IDE → MCP Settings → Restart bob-lens → Enable auto-approve</div>
+                <div class="visual-subtle">One-time setup. Auto-reconnects after that.</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4 — What You See -->
+      <section class="section" id="what-you-see" aria-label="What You See">
+        <div class="container">
+          <div class="section-head animate-on-scroll">
+            <h2 class="section-title">Bob Makes a Change. Bob Lens Explains It.</h2>
+          </div>
+
+          <div class="tabs animate-on-scroll">
+            <div class="tab-bar" role="tablist" aria-label="Showcase tabs">
+              <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tab-diff" data-tab="diff">Code Diff</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-flow" data-tab="flow">Execution Flow</button>
+              <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-preview" data-tab="preview">Component Preview</button>
+            </div>
+
+            <div class="tab-panels">
+              <!-- Tab 1 -->
+              <div id="tab-diff" class="tab-panel active" role="tabpanel" aria-label="Code Diff">
+                <div class="diff-viewer">
+                  <div class="diff-header">
+                    <span class="diff-filename">app.js</span>
+                    <span class="diff-badge">BACKEND</span>
+                  </div>
+                  <div class="diff-panels">
+                    <div class="diff-before">
+                      <div class="diff-panel-label">BEFORE</div>
+                      <div class="code-line">
+                        <span class="line-num">1</span>
+                        <span class="line-code">const getProducts = (req, res) =&gt; {</span>
+                      </div>
+                      <div class="code-line">
+                        <span class="line-num">2</span>
+                        <span class="line-code">  res.json({ data: products });</span>
+                      </div>
+                      <div class="code-line">
+                        <span class="line-num">3</span>
+                        <span class="line-code">};</span>
+                      </div>
+                    </div>
+                    <div class="diff-after">
+                      <div class="diff-panel-label">AFTER</div>
+                      <div class="code-line unchanged">
+                        <span class="line-num">1</span>
+                        <span class="line-code">const getProducts = (req, res) =&gt; {</span>
+                      </div>
+                      <div class="code-line added">
+                        <span class="line-num">2</span>
+                        <span class="line-marker">+</span>
+                        <span class="line-code">  const discounted = applyDiscount(products);</span>
+                      </div>
+                      <div class="code-line added">
+                        <span class="line-num">3</span>
+                        <span class="line-marker">+</span>
+                        <span class="line-code">  const taxed = applyTax(discounted);</span>
+                      </div>
+                      <div class="code-line changed">
+                        <span class="line-num">4</span>
+                        <span class="line-marker">-/+</span>
+                        <span class="line-code">  res.json({ data: taxed });</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="unified-diff">
+                    <div class="diff-label">DIFF</div>
+                    <div class="diff-line hunk">@@ -1,3 +1,5 @@</div>
+                    <div class="diff-line context"> const getProducts = (req, res) =&gt; {</div>
+                    <div class="diff-line deleted">-  res.json({ data: products });</div>
+                    <div class="diff-line added">+  const discounted = applyDiscount(products);</div>
+                    <div class="diff-line added">+  const taxed = applyTax(discounted);</div>
+                    <div class="diff-line added">+  res.json({ data: taxed });</div>
+                    <div class="diff-line context"> };</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 2 -->
+              <div id="tab-flow" class="tab-panel" role="tabpanel" aria-label="Execution Flow">
+                <div class="flow-grid">
+                  <div class="flow-col">
+                    <div class="flow-col-title">BEFORE</div>
+                    <div class="flow-stack">
+                      <div class="flow-node" tabindex="0" data-input="req: Request" data-does="Handles request and returns current products." data-output="products: Product[]">
+                        <div class="flow-node-type">ROUTE</div>
+                        <div class="flow-node-label">GET /products</div>
+                        <div class="flow-node-meta">app.js:1</div>
+                      </div>
+                      <div class="flow-connector" aria-hidden="true"></div>
+                      <div class="flow-node" tabindex="0" data-input="products: Product[]" data-does="Returns JSON response with products." data-output="res.json({ data: products })">
+                        <div class="flow-node-type">RETURN</div>
+                        <div class="flow-node-label">return products</div>
+                        <div class="flow-node-meta">app.js:2</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flow-col">
+                    <div class="flow-col-title">AFTER</div>
+                    <div class="flow-stack">
+                      <div class="flow-node" tabindex="0" data-input="req: Request" data-does="Handles request; now passes values through pricing functions." data-output="products: Product[]">
+                        <div class="flow-node-type">ROUTE</div>
+                        <div class="flow-node-label">GET /products</div>
+                        <div class="flow-node-meta">app.js:1 <span class="muted">unchanged</span></div>
+                      </div>
+                      <div class="flow-connector" aria-hidden="true"></div>
+                      <div class="flow-node new" tabindex="0" data-input="price: number" data-does="Applies a discount multiplier to reduce price." data-output="number (price * 0.9)">
+                        <div class="flow-node-type">FUNCTION</div>
+                        <div class="flow-node-label">applyDiscount</div>
+                        <div class="flow-node-meta">app.js:8</div>
+                        <div class="flow-node-badge badge-new">NEW</div>
+                        <div class="value-pill">number (e.g. 90)</div>
+                      </div>
+                      <div class="flow-connector" aria-hidden="true"></div>
+                      <div class="flow-node new" tabindex="0" data-input="discountedPrice: number" data-does="Adds tax to the discounted price." data-output="number (price * 1.08)">
+                        <div class="flow-node-type">FUNCTION</div>
+                        <div class="flow-node-label">applyTax</div>
+                        <div class="flow-node-meta">app.js:12</div>
+                        <div class="flow-node-badge badge-new">NEW</div>
+                        <div class="value-pill">number (e.g. 97.2)</div>
+                      </div>
+                      <div class="flow-connector" aria-hidden="true"></div>
+                      <div class="flow-node modified" tabindex="0" data-input="taxed: number" data-does="Returns updated response payload." data-output="res.json({ data: taxed })">
+                        <div class="flow-node-type">RETURN</div>
+                        <div class="flow-node-label">return taxed</div>
+                        <div class="flow-node-meta">app.js:16</div>
+                        <div class="flow-node-badge badge-modified">MODIFIED</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flow-detail" aria-live="polite" aria-label="Flow node details">
+                  <div class="flow-detail-title">Click a node to inspect input, intent, and output.</div>
+                  <div class="flow-detail-panel" hidden>
+                    <div class="detail-row">
+                      <div class="detail-label green">INPUT</div>
+                      <pre class="detail-mono" data-detail="input"></pre>
+                    </div>
+                    <div class="detail-row">
+                      <div class="detail-label">WHAT IT DOES</div>
+                      <div class="detail-italic" data-detail="does"></div>
+                    </div>
+                    <div class="detail-row">
+                      <div class="detail-label yellow">OUTPUT</div>
+                      <pre class="detail-mono" data-detail="output"></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab 3 -->
+              <div id="tab-preview" class="tab-panel" role="tabpanel" aria-label="Component Preview">
+                <div class="preview-grid">
+                  <div class="preview-panel">
+                    <div class="preview-label">BEFORE</div>
+                    <div class="component-sim">
+                      <div class="component-card">
+                        <div class="card-header">
+                          <div class="card-title">Sample Name</div>
+                        </div>
+                        <div class="card-role">user</div>
+                        <button class="component-btn component-btn-muted" type="button">View Profile</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="preview-panel changed">
+                    <div class="preview-label">AFTER</div>
+                    <div class="component-sim">
+                      <div class="component-card">
+                        <div class="card-header">
+                          <div class="card-title">
+                            Sample Name
+                            <span class="star-badge" aria-label="Star badge">
+                              <img src="assets/star.svg" alt="" />
+                            </span>
+                          </div>
+                        </div>
+                        <div class="card-role">user</div>
+                        <button class="component-btn component-btn-weird" type="button">View Profile</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="preview-footnote">Puppeteer renders the actual React component — not a screenshot of code.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5 — IBM Bob Integration -->
+      <section class="section" id="integration" aria-label="IBM Bob Integration">
+        <div class="container">
+          <div class="section-head animate-on-scroll">
+            <h2 class="section-title">Built On IBM Bob. Not Around It.</h2>
+          </div>
+
+          <div class="grid-2x2">
+            <article class="info-card animate-on-scroll stagger-1">
+              <div class="info-header">notify_change · ask_bob · run_test</div>
+              <div class="info-body">
+                Bob Lens registers as a native MCP server. Bob calls <span class="mono">notify_change</span> automatically after every file change — no webhooks, no polling, no manual trigger.
+              </div>
+            </article>
+            <article class="info-card animate-on-scroll stagger-2">
+              <div class="info-header">bob -p 'analyze' --output-format stream-json</div>
+              <div class="info-body">
+                Bob Lens spawns BobShell programmatically to analyze changes. The AI that wrote the code explains its own changes. No third-party LLM calls.
+              </div>
+            </article>
+            <article class="info-card animate-on-scroll stagger-3">
+              <div class="info-header">git show HEAD:file</div>
+              <div class="info-body">
+                Before-state is read from Bob's shadow Git repository. Zero manual state management — Bob's checkpoint system handles it automatically.
+              </div>
+            </article>
+            <article class="info-card animate-on-scroll stagger-4">
+              <div class="info-header">Auto-generated. Bob follows it natively.</div>
+              <div class="info-body">
+                <span class="mono">bob-lens init</span> generates an <span class="mono">AGENTS.md</span> that instructs Bob to always invoke <span class="mono">notify_change</span>. No custom prompting required at runtime.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6 — Export & Audit Trail -->
+      <section class="section" id="export" aria-label="Export and Audit Trail">
+        <div class="container">
+          <div class="section-head animate-on-scroll">
+            <h2 class="section-title">Every Change. Documented.</h2>
+          </div>
+
+          <div class="export-grid">
+            <div class="export-left animate-on-scroll">
+              <p class="export-body">
+                Bob Lens exports a complete JSON session report for every analyzed change. Includes the full execution flow, risk analysis, verdict, and all affected nodes — saved to <span class="mono">bob_sessions/</span> automatically.
+              </p>
+            </div>
+            <div class="export-right animate-on-scroll" data-typewriter>
+              <pre class="json-mock" data-typewriter-target>
+{
+  "tool": "Bob Lens",
+  "exported_at": "2026-05-17T04:48:14Z",
+  "change": {
+    "description": "Added applyTax function",
+    "verdict": "safe"
+  },
+  "analysis": {
+    "risks": [
+      "Tax rate is hardcoded",
+      "No input validation"
+    ],
+    "nodes_added": 2,
+    "nodes_modified": 1
+  }
+}
+              </pre>
+              <div class="json-legend" aria-hidden="true">
+                <span class="legend-item key">keys</span>
+                <span class="legend-item string">strings</span>
+                <span class="legend-item number">numbers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7 — Stats & Social Proof -->
+      <section class="section" id="stats" aria-label="Stats and Social Proof">
+        <div class="container">
+          <div class="stats-grid">
+            <article class="big-stat animate-on-scroll">
+              <div class="big-number">1.7x</div>
+              <div class="big-label">AI code has 1.7x more bugs (CodeRabbit, 2025)</div>
+            </article>
+            <article class="big-stat animate-on-scroll">
+              <div class="big-number">2 commands</div>
+              <div class="big-label">Install and start Bob Lens</div>
+            </article>
+            <article class="big-stat animate-on-scroll">
+              <div class="big-number">$30.1B</div>
+              <div class="big-label">AI code market by 2032</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 8 — Footer CTA -->
+      <footer class="footer" id="footer" aria-label="Footer CTA">
+        <div class="container footer-inner">
+          <div class="footer-title">Bob Lens — Install. Visualize. Approve with Confidence.</div>
+          <div class="footer-commands">
+            <div class="command-box">
+              <code>npm install -g https://github.com/preyashyadav/bob-lens</code>
+              <button class="copy-btn" type="button" data-copy="npm install -g https://github.com/preyashyadav/bob-lens">Copy</button>
+            </div>
+            <div class="command-box">
+              <code>bob-lens init &amp;&amp; bob-lens start</code>
+              <button class="copy-btn" type="button" data-copy="bob-lens init && bob-lens start">Copy</button>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <a href="https://github.com/preyashyadav/bob-lens" target="_blank" rel="noreferrer">GitHub</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://www.preyashyadav.com" target="_blank" rel="noreferrer">www.preyashyadav.com</a>
+          </div>
+
+          <div class="footer-bottom">
+            Built by Preyash Yadav for IBM Bob Hackathon 2026 — Open Source — MIT License
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
